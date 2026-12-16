@@ -22,8 +22,55 @@ function setup() {
   game.units = []
   return flags.at(-1)
 }
-// Preserve the capture speed, flip associated production, and pick a single nearby foot robot.
+// On first contact only the inner circle counts, for both teams and both kinds of target.
+assert.equal(game.instantCapture, true)
+for (const team of [1, 2]) {
+  for (const owner of [0, 3 - team]) {
+    const target = setup()
+    target.team = target.build.team = owner
+    const robot = spawn(team, 0, target.x + 8, target.z)
+    step(0.05)
+    assert(robot.order?.auto && robot.order.target === target)
+    for (let i = 0; i < 40 && dist(robot, target) >= captureRadius; i++) {
+      assert.equal(target.team, owner)
+      step(0.05)
+    }
+    assert(dist(robot, target) < captureRadius)
+    assert.equal(target.team, team)
+    assert.equal(target.build.team, team)
+    assert.equal(target.cap, 0)
+    run(0.5)
+    assert.equal(game.events.filter((e) => e.type === 'capture').length, 1)
+  }
+}
+// A contested flag stays with its owner until only one side remains.
 let f = setup()
+f.team = f.build.team = 2
+const defender = spawn(2, 0, -2, f.z)
+spawn(1, 0, 2, f.z)
+step(0.05)
+assert.equal(f.team, 2)
+assert.equal(f.cap, 0)
+defender.x = -20
+step(0.05)
+assert.equal(f.team, 1)
+
+// Switching rules while a capture is pending must not delay the other team.
+game.instantCapture = false
+f = setup()
+const first = spawn(1, 0, -2, f.z)
+run(1)
+assert(Math.abs(f.cap - 1 / 4.5) < 1e-6)
+first.x = -20
+spawn(2, 1, 2, f.z)
+game.instantCapture = true
+step(0.05)
+assert.equal(f.team, 2)
+assert.equal(f.cap, 0)
+
+// Preserve the capture speed, flip associated production, and pick a single nearby foot robot.
+game.instantCapture = false
+f = setup()
 const before = bonus(1),
   oldCount = count(1)
 const far = spawn(1, 1, -11, f.z)

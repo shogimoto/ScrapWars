@@ -1,4 +1,4 @@
-# Scrap Wars 0.29
+# Scrap Wars 0.30
 
 Ein deutschsprachiges 3D-Echtzeitstrategiespiel für einen Spieler. Erobere Fahnen mit deinem Robotertrupp, übernimm verlassene Fahrzeuge und bring die Fabriken im Tal unter deine Kontrolle.
 
@@ -7,6 +7,8 @@ Ein deutschsprachiges 3D-Echtzeitstrategiespiel für einen Spieler. Erobere Fahn
 1. [Scrap-Wars.html herunterladen](https://raw.githubusercontent.com/shogimoto/ScrapWars/main/Scrap-Wars.html) und lokal speichern.
 2. Die Datei in einem aktuellen Desktop-Browser mit WebGL 2 öffnen. Alle Karten, Modelle, Stimmen und Schriften sind eingebettet. Nach dem Download läuft das Spiel offline.
 3. Mit **F4** die vierteilige Einsteigerkampagne starten oder mit **N** eine Zufallsschlacht erstellen. Linksklick wählt Einheiten aus, Rechtsklick gibt Befehle. Der erste Befehl startet die Uhr.
+
+**Neu in 0.30** · Ein Roboter zu Fuß erobert die Flagge sofort, sobald er den inneren Kreis betritt. Solange dort beide Teams vertreten sind, bleibt die Flagge umkämpft. Über **Esc → Sofortige Flaggeneinnahme** kannst du für beide Teams auf die bisherige Eroberungszeit umschalten.
 
 ![Kartengenerator mit Vorschau einer Wüstenkarte](Scrap-Wars-Kartengenerator.jpg)
 

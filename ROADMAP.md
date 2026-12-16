@@ -1,16 +1,16 @@
-# Scrap Wars · Roadmap ab 0.29
+# Scrap Wars · Roadmap ab 0.30
 
-**Stand der Planung** · Version 0.29 ist spielbar. Die folgenden Punkte sind Vorschläge in empfohlener Reihenfolge. Für die nächste Version sind Umfang und Termin noch offen.
+**Stand der Planung** · Version 0.30 ist spielbar. Die folgenden Punkte sind Vorschläge in empfohlener Reihenfolge. Für die nächste Version sind Umfang und Termin noch offen.
 
 ## Ausgangslage
 
-Das Spiel läuft offline als einzelne HTML-Datei. Die vier festen Gefechtskarten, die generierten Zufallsschlachten und die vier Missionen der Einsteigerkampagne lassen sich klassisch und mit Blender-Modellen spielen. Die 26 mitgelieferten Testdateien prüfen unter anderem Spielregeln, Kartendaten und exportierte Geometrie. Der Generator kombiniert drei Landschaften, drei Größen und drei Flussvarianten. Kartencodes erlauben Wiederholungen und den Austausch von Schlachtfeldern. Jede Mission beginnt mit einem vertonten Dialog, zwei animierten 3D-Porträts und Untertiteln. Die Funkprobe zeigt die drei animierten Porträts und die dazugehörigen Gesten. Die Partie bleibt beim Grafikwechsel erhalten. Seit 0.26 lassen sich Partien über **F8** auf allen vier Karten speichern und fortsetzen. Drei automatische Sicherungen ergänzen die drei manuellen Speicherplätze. Der Dateiexport ermöglicht den Wechsel zwischen Browsern.
+Das Spiel läuft offline als einzelne HTML-Datei. Die vier festen Gefechtskarten, die generierten Zufallsschlachten und die vier Missionen der Einsteigerkampagne lassen sich klassisch und mit Blender-Modellen spielen. Die sofortige Flaggeneinnahme ist voreingestellt. Im Pausenmenü lässt sich die bisherige Eroberungszeit aktivieren. Die 26 mitgelieferten Testdateien prüfen unter anderem Spielregeln, Kartendaten und exportierte Geometrie. Der Generator kombiniert drei Landschaften, drei Größen und drei Flussvarianten. Kartencodes erlauben Wiederholungen und den Austausch von Schlachtfeldern. Jede Mission beginnt mit einem vertonten Dialog, zwei animierten 3D-Porträts und Untertiteln. Die Funkprobe zeigt die drei animierten Porträts und die dazugehörigen Gesten. Die Partie bleibt beim Grafikwechsel erhalten. Seit 0.26 lassen sich Partien über **F8** auf allen vier Karten speichern und fortsetzen. Drei automatische Sicherungen ergänzen die drei manuellen Speicherplätze. Der Dateiexport ermöglicht den Wechsel zwischen Browsern.
 
 Die bisherige Entwicklung steht in [CHANGELOG.md](CHANGELOG.md). [AGENTS.md](AGENTS.md) beschreibt Quellcode, Build und Tests.
 
 ## 1 · Grafikwechsel im Browser automatisch prüfen
 
-**Empfohlener nächster Schritt.** Die Prüfung der Modelldaten erkennt, ob ein Bauteil im Export enthalten ist. Ob es beim Spielen im richtigen Moment erscheint, zeigt sich im Browser. Die für 0.24 bis 0.29 durchgeführten Browserprüfungen könnten als wiederholbare Tests mit dem Quellcode ausgeliefert werden.
+**Empfohlener nächster Schritt.** Die Prüfung der Modelldaten erkennt, ob ein Bauteil im Export enthalten ist. Ob es beim Spielen im richtigen Moment erscheint, zeigt sich im Browser. Die für 0.24 bis 0.30 durchgeführten Browserprüfungen könnten als wiederholbare Tests mit dem Quellcode ausgeliefert werden.
 
 Zuerst die Übung **Werke** abdecken. Während eines laufenden Ausbaus zweimal **F2** drücken und prüfen, ob der Ausbau weiterläuft. Anschließend die übrigen Karten aufnehmen.
 

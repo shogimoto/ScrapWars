@@ -12,6 +12,7 @@ import {
   stop,
   autoRadius,
   captureRadius,
+  hopDuration,
 } from './sim.js'
 function run(seconds) {
   for (let i = 0; i < Math.round(seconds * 20); i++) step(0.05)
@@ -23,6 +24,27 @@ function setup() {
 }
 const events = () => game.events.map((e) => e.type).filter((k) => ['exit', 'capture', 'enter'].includes(k))
 const roundTrip = ['exit', 'capture', 'enter']
+// A pilot landing inside the ring only counts once the exit animation has finished.
+for (const team of [1, 2]) {
+  const f = setup()
+  const car = spawn(team, 3, -6, f.z + 2, 1)
+  const goal = pos(19, f.z + 2)
+  order([car], f)
+  order([car], goal, true)
+  step(0.05)
+  const pilot = car.reservedFor
+  assert(pilot && dist(f, pilot) < captureRadius)
+  while (game.time - pilot.exitTime < hopDuration) {
+    assert.equal(f.team, 0)
+    step(0.05)
+  }
+  assert.equal(f.team, team)
+  assert.equal(f.cap, 0)
+  run(5)
+  assert.deepEqual(events(), roundTrip)
+  assert(car.pilot && dist(car, goal) < 0.4)
+}
+game.instantCapture = false
 // Both sides, all pilot and vehicle combinations, neutral and opposing sectors.
 // A vehicle cannot capture by itself. Its actual pilot has to walk into the ring.
 for (const team of [1, 2])

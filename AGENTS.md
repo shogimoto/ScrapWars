@@ -1,6 +1,6 @@
 # Scrap Wars · Hinweise für die Entwicklung
 
-**Stand 0.29** · Diese Hinweise gelten für das Spiel, seine Tests und die Blender-Projekte. Die Steuerung und die Spielregeln stehen in `Liesmich.md`. [CHANGELOG.md](CHANGELOG.md) dokumentiert veröffentlichte Änderungen. [ROADMAP.md](ROADMAP.md) enthält Vorschläge. Der aktuelle Auftrag bestimmt, welcher davon umgesetzt wird.
+**Stand 0.30** · Diese Hinweise gelten für das Spiel, seine Tests und die Blender-Projekte. Die Steuerung und die Spielregeln stehen in `Liesmich.md`. [CHANGELOG.md](CHANGELOG.md) dokumentiert veröffentlichte Änderungen. [ROADMAP.md](ROADMAP.md) enthält Vorschläge. Der aktuelle Auftrag bestimmt, welcher davon umgesetzt wird.
 
 ## Einstieg
 
@@ -45,6 +45,7 @@ Der Build schreibt **`../output/Scrap-Wars.html`**. Im entpackten ZIP bleibt die
 
 - Halte Spielregeln von Darstellung und Bildrate getrennt. `main.js` ruft `step(0.05)` in festen Zeitschritten auf. Die Karte liegt in der X/Z-Ebene. Die Höhe liegt auf Y.
 - Prüfe Änderungen an automatischen Aktionen für beide Teams. Eine nahe Flagge hat bei einem freien Roboter Vorrang vor einem leeren Fahrzeug. Nach der Eroberung kehrt ein ausgestiegener Pilot zu seinem reservierten Fahrzeug zurück. Auswahl, Gruppe und Folgeaufträge sollen ihm folgen.
+- Die Soforteinnahme (`game.instantCapture`) ist standardmäßig aktiv. Nur Roboter im inneren Kreis zählen, Piloten erst nach dem Aussteigen. Stehen beide Teams im Kreis, bleibt der Besitz unverändert. Speichere die Regel pro Partie. In älteren Spielständen ohne das Feld gilt der Zeitmodus.
 - Beachte direkte Befehle, Halten mit **X**, manuelles Aussteigen mit **R** und die Warteschlange mit **Shift**. Die Fahrzeugübernahme läuft seit 0.9 automatisch. Es gibt keinen gesonderten T-Befehl mehr.
 - Ein Wechsel mit **F2** erhält Partie, Kamera, Auswahl, Schäden und laufende Animationen. Prüfe bei Änderungen der Typnummern in `fleet.js` auch Produktion, Oberfläche, Simulation und beide Grafiksätze.
 - Stimme, Untertitel und Funkporträt folgen demselben Sprecher. Nutze bei besetzten Fahrzeugen den Typ aus `u.pilot.t`. Die dekodierte Stimme liefert die Zeit für die Mimik, auch während **F3**. Bei abgeschalteten Stimmen läuft die Analyse lautlos. Beende die Anzeige beim Verlust des Sprechers, bei Pause und Neustart.
@@ -103,7 +104,7 @@ node build.mjs
 
 Führe bei der Entwicklung gezielt die betroffenen Tests aus. Bei einem Fehler mit der Pilotenrückkehr helfen etwa `node pilot-test.mjs` und `node vehicle-test.mjs`. Ergänze für korrigierte Fehler möglichst einen Test, der das bisherige Fehlverhalten reproduziert.
 
-Für die vollständige Prüfung von 0.29 erfasst die Schleife alle 26 Testdateien. Sie beendet den Lauf beim ersten Fehler.
+Für die vollständige Prüfung von 0.30 erfasst die Schleife alle 26 Testdateien. Sie beendet den Lauf beim ersten Fehler.
 
 ```sh
 (
@@ -121,6 +122,7 @@ Prüfe sichtbare Änderungen zusätzlich im Browser. Hänge die Abfragen an den 
 
 | Einstieg | Beobachtung |
 | --- | --- |
+| `?karte=kurs1` | **Esc → Sofortige Flaggeneinnahme** ist beim ersten Aufruf an. Ausschalten und Bolt zur Fahne schicken. Während der Balken läuft, einschalten und fortsetzen. Die Fahne wechselt sofort, das Ziel springt zur Fabrik. |
 | `?karte=zufall` | Mehrmals würfeln. Code kopieren, Einstellungen ändern, Code wieder eingeben. Die Vorschau muss übereinstimmen. Mit **Enter** starten. |
 | `?karte=z1-dg2-482915` | Im Dschungel **G** und **F2** prüfen. Nach dem ersten Befehl über **F8** speichern. Mit **N** zu Schnee wechseln. Die Dschungelpartie laden und Code, Zeit und KI prüfen. |
 | `?karte=kurs1` | Falls erforderlich **Briefing anhören** drücken. Pause, Wiederholung, Sprecherwechsel und Uhr prüfen. **Mission starten**, Bolt anklicken, beide Fahnen per Rechtsklick erobern und über das Ergebnis nach Schrottkurve wechseln. |

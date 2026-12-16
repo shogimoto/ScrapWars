@@ -130,7 +130,7 @@ plant.progress = 0.52
 assert(upgrade(plant))
 const invader = spawn(2, 0, plant.sec.x, plant.sec.z)
 stop(invader)
-run(4.7)
+step(0.05)
 assert.equal(plant.team, 2)
 assert.equal(plant.level, 3)
 assert(!plant.expansion && plant.progress < 0.05)

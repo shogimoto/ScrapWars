@@ -174,7 +174,7 @@ if (args.get('ton') === 'aus') {
 }
 if (args.get('stimmen') === 'aus') toggleSpeech()
 if (args.get('motor') === 'solo') toggleDriveOnly()
-document.title = 'Scrap Wars 0.29 · ' + mapTitle
+document.title = 'Scrap Wars 0.30 · ' + mapTitle
 document.body.dataset.map = currentMap
 if (generated) document.body.dataset.biome = generated.biome
 $('.mapname span').textContent = mapTitle
@@ -296,6 +296,11 @@ function speed(enabled) {
   b.setAttribute('aria-pressed', String(slow))
   b.dataset.tip = slow ? 'Normaltempo · F3' : 'Zeitlupe · F3'
 }
+const capturePreference = 'scrap-wars.instantCapture'
+let preferredCapture = game.instantCapture
+try {
+  preferredCapture = localStorage.getItem(capturePreference) !== 'false'
+} catch {}
 function reset(showBriefing = true) {
   archive.reset(0)
   lastStage = -1
@@ -316,6 +321,7 @@ function reset(showBriefing = true) {
   voiceIndex = 0
   nextIdle = frameTime + 9
   nextDanger = frameTime + 2
+  game.instantCapture = preferredCapture
   init()
   unpause()
   playing = ending = false
@@ -1483,6 +1489,13 @@ function dialog(type) {
             .join('') +
           '</div>')
     text +=
+      btn(
+        'instantCapture',
+        'Sofortige Flaggeneinnahme',
+        svg('flag') + 'Sofortige Flaggeneinnahme<b>' + (game.instantCapture ? 'An' : 'Aus') + '</b><i></i>',
+        '',
+        'class="captureToggle" role="switch" aria-checked="' + game.instantCapture + '"',
+      ) +
       '<div class="row">' +
       btn(
         'voice',
@@ -1506,7 +1519,7 @@ function dialog(type) {
     buttons = btn('help', 'Steuerung', 'Hilfe') + btn('confirm', 'Neustart', 'Neustart') + resume
   }
   modal.innerHTML =
-    '<div class="dialog panel"><div class="kicker">SCRAP WARS 0.29 &nbsp; / &nbsp; ' +
+    '<div class="dialog panel"><div class="kicker">SCRAP WARS 0.30 &nbsp; / &nbsp; ' +
     mapTitle.toUpperCase() +
     '</div><h2>' +
     title +
@@ -1588,6 +1601,16 @@ function act(a) {
   if (a === 'audio') {
     $('[data-cmd=audio]').innerHTML = svg(toggle() ? 'audio' : 'mute')
     sound('select')
+    return
+  }
+  if (a === 'instantCapture') {
+    preferredCapture = game.instantCapture = !game.instantCapture
+    const button = $('.captureToggle')
+    button.setAttribute('aria-checked', String(game.instantCapture))
+    button.querySelector('b').textContent = game.instantCapture ? 'An' : 'Aus'
+    try {
+      localStorage.setItem(capturePreference, String(preferredCapture))
+    } catch {}
     return
   }
   if (a === 'driveOnly') {
@@ -1779,7 +1802,7 @@ document.addEventListener('click', (e) => {
   let b = e.target.closest('button')
   if (b) {
     act(b.dataset.cmd)
-    b.blur()
+    if (e.detail || !paused) b.blur()
   }
 })
 function showTip(x, y, text) {
@@ -1797,6 +1820,7 @@ document.addEventListener('pointermove', (e) => {
 })
 function handle(e) {
   let k = e.key.toLowerCase()
+  if (menu === 'pause' && k === ' ' && e.target.closest?.('button')) return
   if (menu === 'generator') {
     if (k === 'escape') {
       e.preventDefault()
@@ -1900,7 +1924,9 @@ function handle(e) {
   if (a) act(a)
 }
 window.onkeydown = handle
-window.onkeyup = (e) => (keys[e.key.toLowerCase()] = false)
+window.onkeyup = (e) => {
+  keys[e.key.toLowerCase()] = false
+}
 window.onblur = () => {
   keys = {}
   drag = null

@@ -151,6 +151,17 @@ spawn(0, 4, -31 - autoRadius - 0.1, 20)
 spawn(1, 4, -37, 20)
 run(1)
 assert(!bot.order && !car.team && bot.x === -31)
+// Even when a nearby flag changes hands immediately, boarding must come second.
+setup()
+const target = flags.at(-1)
+spawn(1, 0, -2, target.z)
+car = spawn(0, 3, -8, target.z - 3)
+step(0.05)
+assert.equal(target.team, 1)
+assert.equal(car.team, 0)
+run(3)
+assert.equal(car.team, 1)
+game.instantCapture = false
 // A single robot secures a flag first, including passive captures inside the ring.
 // With two robots, a second one can take the vehicle while capture is in progress.
 for (const count of [1, 2])

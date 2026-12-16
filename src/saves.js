@@ -64,6 +64,7 @@ const gameKeys = [
   ...(mission ? ['lesson'] : []),
   'time',
   'level',
+  'instantCapture',
   'units',
   'crates',
   'projectiles',
@@ -194,6 +195,9 @@ function validate(s, map, anchors) {
   const { ui, timers, mapState } = s
   valid(record(ui) && record(timers) && list(mapState) && mapState.length === shape.length)
   valid(integer(s.level, 0, 2) && between(s.time, 0, 1e9) && between(s.nextUpgrade, 0, 1e9))
+  // Saves through 0.29 always used timed capture, including any progress already made.
+  if (!Object.hasOwn(s, 'instantCapture')) s.instantCapture = false
+  valid(typeof s.instantCapture === 'boolean')
   valid(integer(s.eruptions, 0, 1e9) && between(s.nextEruption, 0, 1e9))
   valid(integer(timers.uid, 0, 1e9) && integer(timers.randomState, 0, 4294967295))
   for (const k of ['brain', 'nextNearbyScan', 'nextSurvey', 'wave']) valid(Number.isFinite(timers[k]))

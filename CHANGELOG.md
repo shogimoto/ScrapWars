@@ -1,6 +1,13 @@
 # Scrap Wars · Versionsgeschichte
 
-**Aktueller Stand 0.29** · Die Einträge fassen die Änderungen der jeweiligen Spielversion zusammen. Die früheste erhaltene Versionsanleitung gehört zu 0.2. Die aktuelle Bedienung steht in `Liesmich.md`, weitere Ideen in [ROADMAP.md](ROADMAP.md).
+**Aktueller Stand 0.30** · Die Einträge fassen die Änderungen der jeweiligen Spielversion zusammen. Die früheste erhaltene Versionsanleitung gehört zu 0.2. Die aktuelle Bedienung steht in `Liesmich.md`, weitere Ideen in [ROADMAP.md](ROADMAP.md).
+
+## 0.30 · Sofortige Flaggeneinnahme
+
+- Im Pausenmenü (**Esc** oder **P**) ist **Sofortige Flaggeneinnahme** standardmäßig an. Der Schalter gilt für beide Teams auf allen Karten und lässt sich während einer Partie ändern.
+- Ein Roboter zu Fuß übernimmt die Flagge beim Betreten des inneren Kreises. Solange beide Teams im Kreis stehen, bleibt der Besitz unverändert. Piloten müssen erst aussteigen und kehren nach der Einnahme zum Fahrzeug zurück.
+- Mit **Aus** braucht ein einzelner Roboter wie bisher 4,5 Sekunden. Mehrere Roboter erobern schneller.
+- Der Browser merkt sich die Auswahl für neue Partien. Spielstände speichern die Regel der jeweiligen Partie. Ältere Spielstände behalten ihre Eroberungszeit und den bisherigen Fortschritt.
 
 ## 0.29 · Zufallsschlacht mit Kartengenerator
 

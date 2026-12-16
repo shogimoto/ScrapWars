@@ -329,7 +329,16 @@ export function route(a, b) {
   }
   return []
 }
-export const game = { time: 0, units: [], winner: 0, events: [], projectiles: [], waves: [], level: 1 }
+export const game = {
+  time: 0,
+  units: [],
+  winner: 0,
+  events: [],
+  projectiles: [],
+  waves: [],
+  level: 1,
+  instantCapture: true,
+}
 let uid = 0,
   brain = 0,
   nextNearbyScan = 0,
@@ -1460,11 +1469,13 @@ export function step(dt) {
       if (u.t < 3 && (!u.parked || game.time - u.exitTime >= hopDuration) && dist(u, a) < captureRadius)
         teams[u.team]++
     let t = teams[1] ? 1 : teams[2] ? 2 : 0
+    // A previous team's partial capture must not delay a takeover after switching modes.
+    if (game.instantCapture) a.cap = 0
     if (teams[1] && teams[2]) continue
     if (!t || t === a.team || (a.cap && a.by !== t)) a.cap = Math.max(0, a.cap - dt * 0.42)
     else {
       a.by = t
-      a.cap += (dt * (1 + 0.2 * Math.min(3, teams[t] - 1))) / 4.5
+      a.cap = game.instantCapture ? 1 : a.cap + (dt * (1 + 0.2 * Math.min(3, teams[t] - 1))) / 4.5
       if (a.cap >= 1) {
         let old = a.team
         a.team = t

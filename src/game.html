@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<link rel="icon" href="data:,"><title>Scrap Wars 0.29 · Rust Valley</title>
+<link rel="icon" href="data:,"><title>Scrap Wars 0.30 · Rust Valley</title>
 <style>
 FONTS
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
@@ -265,9 +265,9 @@ body[data-map=vulkan] #shade{background:linear-gradient(#35203760,transparent 17
 .archive header{justify-content:space-between;margin:5px 0 16px}
 .archive header h2{margin:0;font-size:44px}
 .archive header button{flex:none;height:38px;font-size:16px}
-.archive header i{display:block;width:27px;height:15px;background:#171c24;border-radius:16px;padding:2px}
-.archive header i:before{content:'';display:block;width:11px;height:11px;background:#8f969b;border-radius:100%}
-.archive header [aria-pressed=true] i:before{margin-left:12px;background:#68edde;box-shadow:0 0 8px #19e3cb96}
+.archive header i,.captureToggle i{display:block;width:27px;height:15px;background:#171c24;border-radius:16px;padding:2px}
+.archive header i:before,.captureToggle i:before{content:'';display:block;width:11px;height:11px;background:#8f969b;border-radius:100%}
+.archive header [aria-pressed=true] i:before,.captureToggle[aria-checked=true] i:before{margin-left:12px;background:#68edde;box-shadow:0 0 8px #19e3cb96}
 .archive .slotGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .archive section{--accent:#ffa239}
 .archive section+section{--accent:#5ce1d7}
@@ -329,6 +329,17 @@ body[data-map=vulkan] #shade{background:linear-gradient(#35203760,transparent 17
 #lesson .locate kbd{position:static;color:#dcfff8;border:1px solid #6f8887;font:800 12px barlow;padding:0 4px;border-radius:3px}
 #card button.nudge{border-color:#ffdc63!important;box-shadow:0 0 0 2px #fbb642,0 0 15px #fda524aa;background:#574320;color:#ffec96}
 .dialog .mapLink.courseLink{margin:-7px 0 20px}
+.dialog:has(.captureToggle){padding:20px 32px 24px}
+.dialog:has(.captureToggle) .mapLink{margin:0 0 11px}
+.dialog:has(.captureToggle) .archiveLink{margin:0}
+.dialog:has(.captureToggle) p{margin:11px 0 8px}
+.dialog:has(.captureToggle) .row{margin-top:11px}
+.dialog:has(.captureToggle) .downloads{margin:16px 0}
+.dialog .captureToggle{width:100%;margin-top:14px;font-size:17px;letter-spacing:1px}
+.captureToggle svg{color:var(--orange);width:20px}
+.captureToggle i{box-shadow:0 0 0 1px #61707a}
+.captureToggle b{margin-left:auto;color:#c3cacf}
+.captureToggle[aria-checked=true] b{color:#68edde}
 .dialog.course{width:min(1130px,calc(100vw / var(--ui) - 48px));padding:30px 32px 32px;background:linear-gradient(136deg,#3b474f,#252d35 45%,#1b2027)}
 .course header{margin:4px 0 20px}
 .course header h2{margin:0}

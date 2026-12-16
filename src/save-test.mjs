@@ -39,6 +39,7 @@ const info = readSave(raw)
 assert.equal(info.map, map)
 assert.equal(info.stamp, 1234)
 assert.equal(info.time, game.time)
+assert.equal(info.state.instantCapture, true)
 assert.equal(info.owned, sectors.filter((f) => f.team === 1).length)
 // The same simulation from a checkpoint must produce the same result, including
 // the next production cycle, CPU orders, IDs and random state.
@@ -49,7 +50,9 @@ function advance() {
 }
 const uninterrupted = advance()
 init()
+game.instantCapture = false
 const loaded = restoreGame(raw)
+assert.equal(game.instantCapture, true)
 assert.equal(loaded.focus, plant)
 assert.equal(loaded.slow, true)
 assert.deepEqual(loaded.view, ui().view)
@@ -88,6 +91,7 @@ console.log(map, '– Ausbau, Zeitablauf, Kartenobjekte und Dateiprüfung OK')
 if (map !== 'rust') process.exit(0)
 
 init()
+game.instantCapture = false
 game.units = []
 const flag = flags.at(-1),
   car = spawn(1, 3, -19, flag.z + 2, 1),
@@ -99,8 +103,11 @@ const pilot = car.reservedFor
 assert(pilot?.parked === car)
 const saved = saveGame(ui({ selection: [pilot], groups: { 1: [pilot] } }))
 const progress = flag.cap
+assert(progress > 0 && progress < 1)
 init()
+game.instantCapture = true
 const restored = restoreGame(saved)
+assert.equal(game.instantCapture, false)
 const [bot] = restored.selection
 assert.equal(bot, restored.groups[1][0])
 assert(game.units.includes(bot))
@@ -113,6 +120,7 @@ run(10)
 assert.equal(flag.team, 1)
 assert(parked.pilot && dist(parked, goal) < 0.4 && !parked.order && !parked.queue.length)
 console.log('Pilot, Reservierung, Auswahl, Gruppe und Folgeauftrag OK')
+game.instantCapture = true
 
 const { elapsed } = await import('./save-menu.js')
 assert.equal(elapsed(59.99999999999), '01:00')

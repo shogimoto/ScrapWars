@@ -1,6 +1,8 @@
-# Scrap Wars 0.29 – Zufallsschlacht mit Kartengenerator
+# Scrap Wars 0.30 – Sofortige Flaggeneinnahme
 
 Öffne **Scrap-Wars.html** in einem aktuellen Desktop-Browser mit WebGL 2. Die Spielversion enthält vier Missionen, vier feste Gefechtskarten, einen Kartengenerator, beide Grafiksätze, die Schriften, die Funkporträts und den Ton. Sie funktioniert offline.
+
+**Neu in 0.30** · Öffne mit **Esc** oder **P** die Pause. Dort ist **Sofortige Flaggeneinnahme** standardmäßig eingeschaltet. Du kannst die Regel mitten in einer Partie für beide Teams ändern.
 
 ## Zufallsschlacht
 
@@ -29,7 +31,7 @@ Klicke links oben auf **Einsteigerkampagne** oder drücke **F4**. Wähle **Staub
 
 | Mission | Spielfeld | Das lernst du |
 | --- | --- | --- |
-| 01 · Staubnest | 68 × 48 m | Wähle Bolt mit links. Ein Rechtsklick auf eine Fahne schickt ihn los. Bleib im Kreis, bis die Fahne orange ist. Hol dann die Roboterfabrik. |
+| 01 · Staubnest | 68 × 48 m | Wähle Bolt mit links. Ein Rechtsklick auf eine Fahne schickt ihn los. Sobald die Fahne orange ist, hol die Roboterfabrik. |
 | 02 · Schrottkurve | 104 × 72 m | Klicke auf die Roboterfabrik, dann auf **Zip**. Wähle den neuen Späher am Fabriktor und schicke ihn per Rechtsklick zum Flitzer. Fahr zur Fahne der Fahrzeugfabrik und beobachte den Piloten. |
 | 03 · Rostfurt | 152 × 106 m | Hol die gelbe Nachschubkiste. **E** wählt den Trupp. Ein Rechtsklick auf die zerstörte Brücke schickt die Roboter zur Reparatur. Hol anschließend das Radar am Ostufer. |
 | 04 · Kupferpass | 208 × 146 m | Wähle die Fahrzeugfabrik und **Ausbau ★3**. Produziere eine **Walze**, sichere die Werkstatt und zerstöre das türkise Hauptquartier. |
@@ -362,7 +364,13 @@ Mit **R** steigt der Pilot aus. Er und die bereits anwesenden Teamkollegen lasse
 
 ## Automatische Flaggeneroberung
 
-Fahre mit der Maus über eine weiße oder gegnerische Flagge. Der gestrichelte Kreis zeigt die Reichweite von zwölf Spieleinheiten. Schicke deinen Trupp per Rechtsklick auf den Boden im Kreis. Ein freier Roboter läuft von selbst zum Mast. Sobald er im inneren Kreis steht, beginnt die Eroberung. Stehen dort Roboter beider Teams, pausiert der Fortschritt.
+Fahre mit der Maus über eine weiße oder gegnerische Flagge. Der gestrichelte Kreis zeigt die Reichweite von zwölf Spieleinheiten. Schicke deinen Trupp per Rechtsklick auf den Boden im Kreis. Ein freier Roboter läuft von selbst zum Mast. Für die Einnahme zählt der kleinere Kreis direkt am Mast.
+
+- **Sofortige Flaggeneinnahme an** (Standard) · Ein Roboter zu Fuß genügt. Sobald er den inneren Kreis betritt, übernimmt sein Team die Flagge und die zugehörigen Gebäude. Das gilt auch beim Durchlaufen. Piloten zählen erst, wenn sie ausgestiegen sind.
+- **Sofortige Flaggeneinnahme aus** · Ein Roboter allein braucht 4,5 Sekunden. Bis zu drei weitere Roboter beschleunigen die Einnahme um je 20 Prozent. Der Balken zeigt den Fortschritt.
+- **Umkämpfte Flagge** · Solange Roboter beider Teams im inneren Kreis stehen, wechselt die Flagge in keinem der beiden Modi den Besitzer. Im Zeitmodus pausiert der Fortschritt.
+
+Bei **Esc → Sofortige Flaggeneinnahme** kannst du umschalten. Sobald du weiterspielst, gilt die neue Regel auch für laufende Eroberungen. Der Browser merkt sich deine Wahl für neue Partien, sofern er lokalen Speicher zulässt. Beim Laden gilt die im Spielstand gespeicherte Regel. Partien aus Version 0.29 und früher behalten die bisherige Eroberungszeit.
 
 Auch beim Vorbeimarsch kann ein Roboter kurz ausscheren. Nach der Eroberung läuft er zum ursprünglichen Ziel weiter. Ein neuer direkter Befehl hat Vorrang. Mit **X** halten ausgewählte Roboter ihre Position bis zum nächsten Befehl. Wer schon im inneren Kreis steht, erobert die Flagge auch im Stand.
 
@@ -400,7 +408,7 @@ Du spielst Orange. Zerstöre das türkise Hauptquartier im Osten und beschütze 
 
 1. Wähle einen Roboter mit Linksklick. Klicke mit der rechten Maustaste ein Stück links neben den freien Buggy zwischen deiner Fabrik und der Brücke. Dein Roboter steigt von selbst ein.
 2. Lass den Flitzer ausgewählt. Klicke mit der rechten Maustaste auf die weiße Flagge unterhalb der ersten Brücke. Setze mit **Shift + Rechtsklick** ein weiteres Ziel. Der Pilot holt die Flagge und fährt anschließend weiter.
-3. Übernimm weitere Gebiete. Jeder Sektor beschleunigt deine Produktion. Ein Roboter genügt zur Eroberung. Stehen beide Teams an der Flagge, ruht der Fortschritt.
+3. Übernimm weitere Gebiete. Jeder Sektor beschleunigt deine Produktion. Ein Roboter genügt zur Eroberung. Stehen beide Teams im inneren Kreis, bleibt die Flagge umkämpft.
 4. Klick auf eine eigene Fabrik, um einen Typ auszuwählen. Ein Rechtsklick mit gewählter Fabrik setzt einen Sammelpunkt. Dein Hauptquartier liefert automatisch Verstärkung. Das Limit liegt bei 75 aktiven Einheiten pro Team.
 5. Mit F und einem Zielklick kämpft sich dein Trupp zum Ziel vor. Ein direkter Rechtsklick auf das feindliche Hauptquartier konzentriert den Angriff darauf.
 

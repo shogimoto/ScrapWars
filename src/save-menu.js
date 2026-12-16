@@ -170,7 +170,7 @@ export function createArchive({ modal, locations, capture, load, back, active, s
     }
     shown = new Map([...manual, ...autos].map((item) => [item.id, item]))
     modal.innerHTML = `<div class="dialog panel archive" role="dialog" aria-modal="true" aria-labelledby="archive-title">
-    <div class="kicker">SCRAP WARS 0.29 &nbsp; / &nbsp; ${name(mapId).toUpperCase()} &nbsp; · &nbsp; ${elapsed(game.time)} &nbsp; · &nbsp; ${sectorLabel(count(1)).toUpperCase()}</div>
+    <div class="kicker">SCRAP WARS 0.30 &nbsp; / &nbsp; ${name(mapId).toUpperCase()} &nbsp; · &nbsp; ${elapsed(game.time)} &nbsp; · &nbsp; ${sectorLabel(count(1)).toUpperCase()}</div>
     <header><h2 id="archive-title">Spielstände</h2>
       <button data-cmd="auto-switch" aria-pressed="${slots.enabled && available}" ${available ? '' : 'disabled'}><i></i> Automatik ${slots.enabled && available ? 'an' : 'aus'}</button>
     </header>
@@ -200,7 +200,7 @@ export function createArchive({ modal, locations, capture, load, back, active, s
   }
   function confirm(title, description, label, run) {
     pending = run
-    modal.innerHTML = `<div class="panel dialog"><div class="kicker">SCRAP WARS 0.29 &nbsp; / &nbsp; SPIELSTÄNDE</div>
+    modal.innerHTML = `<div class="panel dialog"><div class="kicker">SCRAP WARS 0.30 &nbsp; / &nbsp; SPIELSTÄNDE</div>
       <h2>${title}</h2><p></p><div class="row"><button data-cmd="save-cancel">Abbrechen</button><button class="cta" data-cmd="save-yes">${label}</button></div></div>`
     modal.querySelector('p').textContent = description
   }
