@@ -1,0 +1,13 @@
+{
+  "type": "module",
+  "dependencies": {
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/black-ops-one": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}
